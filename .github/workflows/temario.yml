@@ -1,0 +1,27 @@
+name: Actualizar temario
+
+# TEMARIO.md se genera junto con la página del curso; aquí se descarga la versión publicada.
+on:
+  schedule:
+    - cron: "17 13 * * *" # diario, 7:17 en la Ciudad de México
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  temario:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Descargar TEMARIO.md de la página del curso
+        run: |
+          curl -fsSL https://jgdiaz19.github.io/dsr-curso/TEMARIO.md -o "$RUNNER_TEMP/TEMARIO.md"
+          head -1 "$RUNNER_TEMP/TEMARIO.md" | grep -q '^# Temario' # no reemplaza el temario por una página de error
+          cp "$RUNNER_TEMP/TEMARIO.md" TEMARIO.md
+          git add TEMARIO.md
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "dsr-temario"
+          git config user.email "dsr-temario@users.noreply.github.com"
+          git commit -m "docs: temario"
+          git push
