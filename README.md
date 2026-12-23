@@ -58,7 +58,8 @@ Trabajas en tu propia laptop con Git, Node.js 26 LTS, un JDK 25 y Docker Desktop
 | Carpeta | Contenido |
 | --- | --- |
 | [biblioteca/](biblioteca/README.md) | El caso del curso: la Biblioteca Universitaria con varias sedes en red |
-| [semana-00/](semana-00/README.md), [semana-01/](semana-01/README.md), [semana-02/](semana-02/README.md), [semana-03/](semana-03/README.md), [semana-04/](semana-04/README.md), [semana-05/](semana-05/README.md) | Archivos de inicio y material de cada semana |
+| [semana-00/](semana-00/README.md), [semana-01/](semana-01/README.md), [semana-02/](semana-02/README.md), [semana-03/](semana-03/README.md), [semana-04/](semana-04/README.md), [semana-05/](semana-05/README.md), [semana-06/](semana-06/README.md), [semana-07/](semana-07/README.md), [semana-08/](semana-08/README.md), [semana-09/](semana-09/README.md), [semana-10/](semana-10/README.md), [semana-11/](semana-11/README.md) | Archivos de inicio y material de cada semana |
 | [practicas/](practicas/README.md) | Guías de práctica, publicadas semana a semana |
+| [proyecto/](proyecto/README.md) | Proyecto integrador (semanas 12 a 14): guía, entregables, rúbricas y código de inicio |
 | [reportes/](reportes/README.md) | Instrucciones y rúbrica de los cuatro reportes |
 | [referencias/](referencias/README.md) | Bibliografía y especificaciones |

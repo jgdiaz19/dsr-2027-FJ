@@ -16,3 +16,4 @@ Cada guía se publica antes de su semana. Todas usan la [Biblioteca Universitari
 | 9 | P9 · Construcción de la API de préstamos según su contrato OpenAPI | 3 de mayo | [p09.md](p09.md) |
 | 10 | P10 · Notificaciones mediante un webhook firmado, sin duplicados | 11 de mayo | [p10.md](p10.md) |
 | 11 | P11 · Autorización y disponibilidad ante la caída de una sede | 17 de mayo | [p11.md](p11.md) |
+| 12 a 14 | Proyecto integrador en equipo, con tres entregables | 24 y 31 de mayo, 3 de junio | [proyecto/](../proyecto/README.md) |

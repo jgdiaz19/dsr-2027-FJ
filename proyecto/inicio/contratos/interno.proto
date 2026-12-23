@@ -1,0 +1,20 @@
+// Contrato entre la API y el servicio interno. Lo comparten los dos lenguajes.
+syntax = "proto3";
+
+package proyecto.interno.v1;
+
+option java_multiple_files = true;
+option java_package = "mx.uv.dsr.interno.v1";
+
+service Interno {
+  // Llamada de ejemplo: comprueba que los dos servicios se comunican.
+  rpc Revisar(RevisarRequest) returns (RevisarResponse);
+
+  // PENDIENTE: las llamadas del equipo. Escribe en un comentario qué códigos de estado devuelve cada una.
+}
+
+message RevisarRequest {}
+
+message RevisarResponse {
+  string servicio = 1;
+}

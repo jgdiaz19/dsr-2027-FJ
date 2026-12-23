@@ -1,0 +1,45 @@
+# Contrato de la API pública. Se escribe antes que el código; si cambia, cambia primero aquí.
+openapi: 3.1.1
+info:
+  title: API del proyecto integrador
+  version: 0.1.0
+  description: "PENDIENTE: qué ofrece esta API y a quién."
+servers:
+  - url: http://localhost:3000
+paths:
+  /v1/estado:
+    get:
+      operationId: consultarEstado
+      summary: Estado de la API y de sus dependencias
+      responses:
+        "200":
+          description: La API responde aunque falte el servicio interno.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Estado" }
+        default: { $ref: "#/components/responses/Problema" }
+components:
+  schemas:
+    Estado:
+      type: object
+      required: [api, interno, degradado]
+      properties:
+        api: { type: string, const: activa }
+        interno: { type: string, enum: [activo, sin respuesta] }
+        degradado:
+          type: boolean
+          description: Verdadero si falta alguna dependencia.
+    Problema:
+      type: object
+      description: Error con el formato de RFC 9457.
+      required: [title, status]
+      properties:
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+  responses:
+    Problema:
+      description: Error
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problema" }

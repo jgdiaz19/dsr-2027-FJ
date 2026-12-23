@@ -1,0 +1,16 @@
+{
+  "name": "servicio-ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/servidor-api.ts"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "fastify": "^5.12.10",
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
+  }
+}

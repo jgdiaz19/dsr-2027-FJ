@@ -1,0 +1,47 @@
+# Tres servicios propios en una misma red. Se levantan con un solo comando: npm run arriba
+services:
+  # API pública. Es la única puerta de entrada al sistema.
+  api:
+    build: &imagen-ts
+      context: .
+      dockerfile: servicio-ts/Dockerfile
+    command: ["node", "servicio-ts/src/servidor-api.ts"]
+    environment:
+      PUERTO: "3000"
+      INTERNO: interno:50051
+      # El valor vive en .env, que no se sube a GitHub. Aquí solo va el nombre.
+      SECRETO: ${SECRETO:?copia ejemplo.env como .env}
+    ports: ["3000:3000"]
+    healthcheck: &salud-ts
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:$$PUERTO/salud"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  # Servicio interno en Java, por gRPC. No publica puertos: solo lo alcanza la API.
+  interno:
+    build:
+      context: .
+      dockerfile: servicio-java/Dockerfile
+    environment:
+      PUERTO: "50051"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/50051'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Canal de avisos. Trae SSE; el equipo puede cambiarlo por un webhook o WebSocket.
+  avisos:
+    build: *imagen-ts
+    command: ["node", "servicio-ts/src/servidor-avisos.ts"]
+    environment:
+      PUERTO: "3001"
+    ports: ["3001:3001"]
+    healthcheck: *salud-ts
+
+  # Cliente de terminal: docker compose run --rm grpcurl interno:50051 list
+  grpcurl:
+    image: fullstorydev/grpcurl:latest
+    entrypoint: ["/bin/grpcurl", "-plaintext"]
+    profiles: [herramientas]
