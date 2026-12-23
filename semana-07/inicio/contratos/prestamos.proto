@@ -1,0 +1,52 @@
+// Contrato de préstamos entre sedes. Se escribe antes que el código y lo comparten los dos lenguajes.
+syntax = "proto3";
+
+package biblioteca.prestamos.v1;
+
+option java_multiple_files = true;
+option java_package = "mx.uv.dsr.grpc.v1";
+
+service Prestamos {
+  // Ejemplares disponibles de un libro.
+  //   INVALID_ARGUMENT  falta el isbn
+  //   NOT_FOUND         la sede no tiene registrado el libro
+  rpc Consultar(ConsultarRequest) returns (Disponibilidad);
+
+  // Presta un ejemplar. Es idempotente: con el mismo id_solicitud y los mismos datos devuelve el mismo
+  // préstamo y no descuenta otro ejemplar.
+  //   INVALID_ARGUMENT     falta el isbn, la matrícula o el id_solicitud
+  //   NOT_FOUND            la sede no tiene registrado el libro
+  //   FAILED_PRECONDITION  no quedan ejemplares
+  //   ALREADY_EXISTS       el id_solicitud ya se usó con otros datos
+  rpc Prestar(PrestarRequest) returns (Prestamo);
+
+  // Todos los libros registrados, uno por mensaje y ordenados por isbn.
+  rpc ListarInventario(ListarInventarioRequest) returns (stream Disponibilidad);
+}
+
+message ConsultarRequest {
+  string isbn = 1;
+}
+
+message Disponibilidad {
+  string isbn = 1;
+  int32 disponibles = 2;
+}
+
+message PrestarRequest {
+  // Lo genera quien llama, una vez por préstamo, y lo repite en cada reintento.
+  string id_solicitud = 1;
+  string isbn = 2;
+  string matricula = 3;
+}
+
+message Prestamo {
+  string folio = 1;
+  // Fecha límite de devolución, AAAA-MM-DD.
+  string vence = 2;
+  // Se retiró «titulo»: su número no se vuelve a usar.
+  reserved 3;
+  reserved "titulo";
+}
+
+message ListarInventarioRequest {}

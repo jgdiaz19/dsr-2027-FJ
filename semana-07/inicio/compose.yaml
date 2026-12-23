@@ -1,0 +1,20 @@
+# La sede Norte (gRPC, Java) y una terminal para explorarla.
+services:
+  norte:
+    build:
+      context: .
+      dockerfile: servicio-java/Dockerfile
+    environment:
+      PUERTO: "50051"
+    ports: ["50051:50051"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/50051'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Cliente de terminal: docker compose run --rm grpcurl norte:50051 list
+  grpcurl:
+    image: fullstorydev/grpcurl:latest
+    entrypoint: ["/bin/grpcurl", "-plaintext"]
+    profiles: [herramientas]
