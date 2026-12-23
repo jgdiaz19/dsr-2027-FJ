@@ -1,0 +1,10 @@
+# El mismo proceso dentro de un contenedor, para quien no tiene el comando kill (Windows).
+#   docker compose up -d && docker compose logs -f
+#   docker compose stop                     envía SIGTERM y espera 10 s
+#   docker compose kill                     envía SIGKILL
+services:
+  mostrador:
+    image: eclipse-temurin:25-jdk
+    working_dir: /app
+    command: ["java", "Senales.java"]
+    volumes: ["./Senales.java:/app/Senales.java:ro"]

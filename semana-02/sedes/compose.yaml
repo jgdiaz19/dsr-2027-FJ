@@ -1,0 +1,20 @@
+# Tres sedes vecinas para observar fallas. Desde esta carpeta: docker compose up -d
+x-sede: &sede
+  image: node:26-alpine
+  working_dir: /app
+  command: ["node", "vecina.ts"]
+  volumes: ["./vecina.ts:/app/vecina.ts:ro"]
+
+services:
+  norte:
+    <<: *sede
+    environment: { SEDE: norte, EJEMPLARES: "978000000014=2,978000000024=1" }
+    ports: ["4001:3000"]
+  sur:
+    <<: *sede
+    environment: { SEDE: sur, EJEMPLARES: "978000000014=1,978000000008=2" }
+    ports: ["4002:3000"]
+  oriente:
+    <<: *sede
+    environment: { SEDE: oriente, EJEMPLARES: "978000000024=3" }
+    ports: ["4003:3000"]
