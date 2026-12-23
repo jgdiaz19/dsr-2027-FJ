@@ -1,0 +1,18 @@
+# La sede centro recibe avisos de otras sedes en http://localhost:3000/avisos
+services:
+  centro:
+    build:
+      context: .
+      dockerfile: servicio-ts/Dockerfile
+    command: ["node", "servicio-ts/src/servidor-receptor.ts"]
+    environment:
+      PUERTO: "3000"
+      SECRETO: whsec_c2VjcmV0by1kZS1sYWJvcmF0b3Jpbw==
+      # Cuántas veces falla al procesar antes de funcionar: FALLAS=2 npm run arriba
+      FALLAS: ${FALLAS:-0}
+    ports: ["3000:3000"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/recibidos"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
