@@ -4,7 +4,7 @@ Cada guía se publica antes de su semana. Todas usan la [Biblioteca Universitari
 
 | Semana | Práctica | Guía |
 | --- | --- | --- |
-| 0 | P0 · Dos contenedores que se responden y uno que no contesta | [p00.md](p00.md) |
+| 0 | P0 · Tres sedes en red: diagnóstico de una falla | [p00.md](p00.md) |
 | 1 | P1 · Construcción de un servidor HTTP | [p01.md](p01.md) |
 | 2 | P2 · Consulta remota: latencia, caídas y tiempos límite | [p02.md](p02.md) |
 | 3 | P3 · Condición de carrera en el préstamo de un ejemplar | [p03.md](p03.md) |

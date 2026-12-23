@@ -3,6 +3,7 @@ package mx.uv.dsr.prestamos;
 import java.time.Duration;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /** Demostración: varios mostradores prestan el mismo ejemplar a la vez. Viene dada. */
@@ -18,7 +19,7 @@ public final class Mostradores {
       int entregas = competir(mostradores);
       if (entregas != 1) {
         fallidas++;
-        IO.println("Ronda %d: E-014-1 se entregó %d veces".formatted(ronda, entregas));
+        IO.println("Ronda %d: %d entregas de E-014-1".formatted(ronda, entregas));
       }
     }
     IO.println("Rondas con error: %d de %d".formatted(fallidas, rondas));
@@ -45,9 +46,13 @@ public final class Mostradores {
     return entregas.get();
   }
 
+  /** A veces la respuesta ya se conoce y a veces hay que esperar 1 ms: el resultado varía. */
   private static void consultar() {
+    if (ThreadLocalRandom.current().nextInt(4) > 0) {
+      return;
+    }
     try {
-      Thread.sleep(Duration.ofMillis(2));
+      Thread.sleep(Duration.ofMillis(1));
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
     }
