@@ -1,0 +1,29 @@
+# La API en http://localhost:3000 y el catálogo del que depende, con su control en http://localhost:3001/modo
+services:
+  api:
+    build: &imagen
+      context: .
+      dockerfile: servicio-ts/Dockerfile
+    command: ["node", "servicio-ts/src/servidor-api.ts"]
+    environment:
+      PUERTO: "3000"
+      SECRETO: secreto-de-laboratorio-con-32-bytes!
+      CATALOGO: http://catalogo:3001
+    ports: ["3000:3000"]
+    healthcheck: &salud
+      test: ["CMD", "nc", "-z", "127.0.0.1", "3000"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    depends_on:
+      catalogo: { condition: service_healthy }
+
+  catalogo:
+    build: *imagen
+    command: ["node", "servicio-ts/src/servidor-catalogo.ts"]
+    environment:
+      PUERTO: "3001"
+    ports: ["3001:3001"]
+    healthcheck:
+      <<: *salud
+      test: ["CMD", "nc", "-z", "127.0.0.1", "3001"]
