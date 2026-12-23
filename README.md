@@ -22,7 +22,7 @@ Este repositorio reúne las guías de práctica, el caso y las referencias del c
 | Evidencia | Peso |
 | --- | --- |
 | Actividades (prácticas y reportes) | 35 % |
-| Examen escrito (parciales en las semanas 5 y 12) | 30 % |
+| Examen escrito (parciales: 1 de abril y 17 de mayo) | 30 % |
 | Proyecto integrador | 25 % |
 | Exposición del proyecto | 10 % |
 
