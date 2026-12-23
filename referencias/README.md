@@ -42,3 +42,5 @@ La copia digital de *Distributed Systems* es gratuita: se pide con un correo en 
 - Jones, M., Bradley, J. y Sakimura, N. (2015). *JSON Web Token (JWT)* (RFC 7519). IETF. <https://www.rfc-editor.org/rfc/rfc7519.html> (U4)
 - Sheffer, Y., Hardt, D. y Jones, M. (2020). *JSON Web Token best current practices* (RFC 8725). IETF. <https://www.rfc-editor.org/rfc/rfc8725.html> (U4)
 - OpenTelemetry Authors. (s. f.). *Traces*. <https://opentelemetry.io/docs/concepts/signals/traces/> (U4)
+- Nygard, M. (2011). *Documenting architecture decisions*. Cognitect. <https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions> (Proyecto)
+- Google. (s. f.). *Engineering practices: Code review*. <https://google.github.io/eng-practices/review/> (Proyecto)
