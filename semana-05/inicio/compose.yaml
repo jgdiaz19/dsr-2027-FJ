@@ -1,0 +1,27 @@
+# Tres sedes en TypeScript con tu código y la sede Norte en Java, en la misma red local virtual.
+# Este archivo reemplaza al de la plantilla solo en esta práctica.
+#   docker compose up -d && curl http://localhost:3001/sedes
+x-ts: &ts
+  image: node:26-alpine
+  init: true
+  working_dir: /app
+  command: ["node", "nodo.ts"]
+  volumes: ["./servicio-ts/src:/app:ro"]
+
+services:
+  centro:
+    <<: *ts
+    environment: { SEDE: centro }
+    ports: ["3001:3000"]
+  sur:
+    <<: *ts
+    environment: { SEDE: sur }
+    ports: ["3002:3000"]
+  oriente:
+    <<: *ts
+    environment: { SEDE: oriente }
+    ports: ["3003:3000"]
+  norte:
+    image: eclipse-temurin:25-jdk
+    command: ["java", "/app/mx/uv/dsr/descubrimiento/NodoNorte.java"]
+    volumes: ["./servicio-java/src/main/java:/app:ro"]

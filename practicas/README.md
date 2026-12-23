@@ -6,10 +6,10 @@ Cada guía se publica antes de su semana. Todas usan la [Biblioteca Universitari
 | --- | --- | --- |
 | 0 | P0 · Tres sedes en red: diagnóstico de una falla | [p00.md](p00.md) |
 | 1 | P1 · Construcción de un servidor HTTP | [p01.md](p01.md) |
-| 2 | P2 · Consulta remota: latencia, caídas y tiempos límite | pendiente |
-| 3 | P3 · Condición de carrera en el préstamo de un ejemplar | pendiente |
-| 4 | P4 · Servidor de disponibilidad en Java con cliente en TypeScript | pendiente |
-| 5 | P5 · Descubrimiento de sedes por multicast | pendiente |
+| 2 | P2 · Consulta remota: latencia, caídas y tiempos límite | [p02.md](p02.md) |
+| 3 | P3 · Condición de carrera en el préstamo de un ejemplar | [p03.md](p03.md) |
+| 4 | P4 · Servidor de disponibilidad en Java con cliente en TypeScript | [p04.md](p04.md) |
+| 5 | P5 · Descubrimiento de sedes por multicast | [p05.md](p05.md) |
 | 6 | P6 · Implementación de un RPC y comparación entre JSON y Protocol Buffers | pendiente |
 | 7 | P7 · Préstamo entre sedes con gRPC | pendiente |
 | 8 | P8 · Integración de un servicio SOAP heredado mediante una pasarela | pendiente |
