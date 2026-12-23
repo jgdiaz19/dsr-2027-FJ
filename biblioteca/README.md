@@ -4,7 +4,7 @@ Todas las prácticas usan el mismo sistema: la biblioteca de una universidad que
 
 No necesitas haber trabajado antes con este caso. El modelo de datos de abajo es el de una sede.
 
-## Qué hace el sistema
+## Descripción del sistema
 
 | Módulo | Qué resuelve | Tablas |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Lo usan tres tipos de persona: **estudiante**, **docente** y **administrativo**.
 
 ## Las sedes en red
 
-En este curso la biblioteca ya no es un solo programa: tiene **varias sedes**, cada una con su propio servicio, y se comunican por la red.
+En este curso, la biblioteca tiene **varias sedes**. Cada una opera su propio servicio y se comunica con las demás por la red.
 
 - Cada sede administra sus propios ejemplares. Ninguna lee la base de datos de otra: le pregunta por la red.
 - Un estudiante de una sede puede pedir un ejemplar que está en otra.
@@ -231,6 +231,6 @@ createdb biblioteca_universitaria
 psql -d biblioteca_universitaria -f 01-esquema.sql -f 02-datos.sql
 ```
 
-[`01-esquema.sql`](01-esquema.sql) borra y vuelve a crear las tablas, así que puedes repetirlo para empezar de cero. Todas las personas y matrículas de [`02-datos.sql`](02-datos.sql) son ficticias. Para tus consultas, toma el **13 de septiembre de 2026** como la fecha de hoy.
+[`01-esquema.sql`](01-esquema.sql) borra y vuelve a crear las tablas, así que puedes repetirlo para restablecer los datos iniciales. Todas las personas y matrículas de [`02-datos.sql`](02-datos.sql) son ficticias. Para tus consultas, toma el **13 de septiembre de 2026** como la fecha de hoy.
 
 El caso amplía el de la experiencia educativa Base de Datos ([esquema original](https://gist.github.com/jgdiaz19/af0426289725f559646fec9654253a5f)), que tenía cuatro tablas.

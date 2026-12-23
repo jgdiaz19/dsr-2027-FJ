@@ -4,15 +4,15 @@ Cada guía se publica antes de su semana. Todas usan la [Biblioteca Universitari
 
 | Semana | Práctica | Guía |
 | --- | --- | --- |
-| 0 | P0 · Tres sedes en red: averigua por qué una no contesta | [p00.md](p00.md) |
+| 0 | P0 · Tres sedes en red: diagnóstico de una falla | [p00.md](p00.md) |
 | 1 | P1 · Construcción de un servidor HTTP | [p01.md](p01.md) |
 | 2 | P2 · Consulta remota: latencia, caídas y tiempos límite | pendiente |
-| 3 | P3 · La condición de carrera que presta dos veces el mismo ejemplar | pendiente |
+| 3 | P3 · Condición de carrera en el préstamo de un ejemplar | pendiente |
 | 4 | P4 · Servidor de disponibilidad en Java con cliente en TypeScript | pendiente |
-| 5 | P5 · Las sedes se descubren por multicast | pendiente |
-| 6 | P6 · Un RPC pequeño; JSON frente a Protocol Buffers | pendiente |
+| 5 | P5 · Descubrimiento de sedes por multicast | pendiente |
+| 6 | P6 · Implementación de un RPC y comparación entre JSON y Protocol Buffers | pendiente |
 | 7 | P7 · Préstamo entre sedes con gRPC | pendiente |
-| 8 | P8 · Integrar un servicio SOAP heredado detrás de una pasarela | pendiente |
-| 9 | P9 · API de préstamos a partir de su contrato OpenAPI | pendiente |
-| 10 | P10 · Avisos con un webhook firmado y sin duplicados | pendiente |
-| 11 | P11 · Autorización y disponibilidad cuando cae una sede | pendiente |
+| 8 | P8 · Integración de un servicio SOAP heredado mediante una pasarela | pendiente |
+| 9 | P9 · Construcción de la API de préstamos según su contrato OpenAPI | pendiente |
+| 10 | P10 · Notificaciones mediante un webhook firmado, sin duplicados | pendiente |
+| 11 | P11 · Autorización y disponibilidad ante la caída de una sede | pendiente |
