@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<wsdl:definitions name="Adeudos"
+    targetNamespace="http://biblioteca.uv.mx/adeudos"
+    xmlns:ade="http://biblioteca.uv.mx/adeudos"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <!-- 1. Tipos de datos -->
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://biblioteca.uv.mx/adeudos" elementFormDefault="qualified">
+      <xsd:element name="Credencial">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="sistema" type="xsd:string"/>
+            <xsd:element name="clave" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConsultarAdeudo">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="matricula" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConsultarAdeudoResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="matricula" type="xsd:string"/>
+            <xsd:element name="nombre" type="xsd:string"/>
+            <xsd:element name="total" type="ade:Importe"/>
+            <xsd:element name="multas">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="multa" type="ade:Multa" minOccurs="0" maxOccurs="unbounded"/>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <!-- MATRICULA_NO_EXISTE, MATRICULA_INVALIDA, CREDENCIAL o INTERNO -->
+      <xsd:element name="codigo" type="xsd:string"/>
+      <xsd:complexType name="Importe">
+        <xsd:simpleContent>
+          <xsd:extension base="xsd:decimal">
+            <xsd:attribute name="moneda" type="xsd:string"/>
+          </xsd:extension>
+        </xsd:simpleContent>
+      </xsd:complexType>
+      <xsd:complexType name="Multa">
+        <xsd:sequence>
+          <xsd:element name="concepto" type="xsd:string"/>
+          <xsd:element name="monto" type="xsd:decimal"/>
+          <!-- dd/mm/aaaa -->
+          <xsd:element name="fecha" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="folio" type="xsd:string" use="required"/>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+
+  <!-- 2. Mensajes -->
+  <wsdl:message name="Credencial"><wsdl:part name="credencial" element="ade:Credencial"/></wsdl:message>
+  <wsdl:message name="ConsultarAdeudoRequest"><wsdl:part name="body" element="ade:ConsultarAdeudo"/></wsdl:message>
+  <wsdl:message name="ConsultarAdeudoResponse"><wsdl:part name="body" element="ade:ConsultarAdeudoResponse"/></wsdl:message>
+  <wsdl:message name="Falla"><wsdl:part name="detail" element="ade:codigo"/></wsdl:message>
+
+  <!-- 3. Operaciones -->
+  <wsdl:portType name="AdeudosPort">
+    <wsdl:operation name="ConsultarAdeudo">
+      <wsdl:input message="ade:ConsultarAdeudoRequest"/>
+      <wsdl:output message="ade:ConsultarAdeudoResponse"/>
+      <wsdl:fault name="Falla" message="ade:Falla"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <!-- 4. Enlace: cómo viajan los mensajes -->
+  <wsdl:binding name="AdeudosSoap" type="ade:AdeudosPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ConsultarAdeudo">
+      <soap:operation soapAction="http://biblioteca.uv.mx/adeudos/ConsultarAdeudo"/>
+      <wsdl:input>
+        <soap:header message="ade:Credencial" part="credencial" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="Falla"><soap:fault name="Falla" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <!-- 5. Dirección del servicio -->
+  <wsdl:service name="Adeudos">
+    <wsdl:port name="AdeudosSoap" binding="ade:AdeudosSoap">
+      <soap:address location="http://adeudos:8090/adeudos"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
