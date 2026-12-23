@@ -5,8 +5,8 @@ Cada guía se publica antes de su semana. Todas usan la [Biblioteca Universitari
 | Semana | Práctica | Guía |
 | --- | --- | --- |
 | 0 | P0 · Dos contenedores que se responden y uno que no contesta | pendiente |
-| 1 | P1 · Seguir una consulta al catálogo y escribir un servidor HTTP mínimo | pendiente |
-| 2 | P2 · Latencia, caídas y tiempos límite en una consulta remota | pendiente |
+| 1 | P1 · Construcción de un servidor HTTP | pendiente |
+| 2 | P2 · Consulta remota: latencia, caídas y tiempos límite | pendiente |
 | 3 | P3 · Condición de carrera en el préstamo de un ejemplar | pendiente |
 | 4 | P4 · Servidor de disponibilidad en Java con cliente en TypeScript | pendiente |
 | 5 | P5 · Descubrimiento de sedes por multicast | pendiente |
