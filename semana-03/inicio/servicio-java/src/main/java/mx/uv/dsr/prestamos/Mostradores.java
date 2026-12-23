@@ -32,14 +32,13 @@ public final class Mostradores {
     try (var hilos = Executors.newVirtualThreadPerTaskExecutor()) {
       for (int i = 0; i < mostradores; i++) {
         String matricula = "S2400000" + i;
-        hilos.submit(
-            () -> {
-              salida.await();
-              if (registro.prestar("E-014-1", matricula)) {
-                entregas.incrementAndGet();
-              }
-              return null;
-            });
+        hilos.submit(() -> {
+          salida.await();
+          if (registro.prestar("E-014-1", matricula)) {
+            entregas.incrementAndGet();
+          }
+          return null;
+        });
       }
       salida.countDown();
     }

@@ -1,0 +1,35 @@
+# Un emisor y cuatro receptores en una red local virtual (172.30.5.0/24).
+#   docker compose up -d
+#   docker compose logs -f uno dos tres fuera-del-grupo        (en otra terminal)
+#   docker compose exec emisor node emisor.ts uno "unicast"
+#   docker compose exec emisor node emisor.ts 172.30.5.255 "broadcast"
+#   docker compose exec emisor node emisor.ts 239.255.42.99 "multicast"
+#   docker compose exec emisor node emisor.ts 239.255.42.99 --rafaga 5000
+x-nodo: &nodo
+  image: node:26-alpine
+  init: true
+  working_dir: /app
+  volumes: [".:/app:ro"]
+  command: ["node", "receptor.ts"]
+  networks: [sedes]
+
+services:
+  emisor:
+    <<: *nodo
+    command: ["sleep", "infinity"]
+  uno:
+    <<: *nodo
+    environment: { UNIRSE: "si" }
+  dos:
+    <<: *nodo
+    environment: { UNIRSE: "si" }
+  tres:
+    <<: *nodo
+    environment: { UNIRSE: "si" }
+  fuera-del-grupo:
+    <<: *nodo
+
+networks:
+  sedes:
+    ipam:
+      config: [{ subnet: 172.30.5.0/24 }]

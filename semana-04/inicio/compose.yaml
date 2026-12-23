@@ -1,0 +1,43 @@
+# Las dos sedes de la plantilla y el servicio de disponibilidad de esta práctica (puerto 7070).
+services:
+  sede-ts:
+    build:
+      context: .
+      dockerfile: servicio-ts/Dockerfile
+    environment:
+      PUERTO: "3000"
+      SEDE: xalapa
+      VECINA: http://sede-java:8080
+    ports: ["3000:3000"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/salud"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  sede-java:
+    build: servicio-java
+    environment:
+      PUERTO: "8080"
+      SEDE: ixtaczoquitlan
+      VECINA: http://sede-ts:3000
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "java", "-cp", "/app/servicio.jar", "mx.uv.dsr.Revisar"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  disponibilidad:
+    build: servicio-java
+    command: ["java", "-cp", "/app/servicio.jar", "mx.uv.dsr.disponibilidad.ServidorDisponibilidad"]
+    environment:
+      PUERTO: "7070"
+      SEDE: norte
+      INACTIVIDAD_MS: "3000"
+    ports: ["7070:7070"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/7070'"]
+      interval: 3s
+      timeout: 3s
+      retries: 15

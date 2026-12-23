@@ -33,12 +33,12 @@ public final class Auditoria {
   }
 
   /**
-   * Inicia el proceso, le escribe los movimientos (uno por línea), cierra su entrada, lee el resumen
-   * y espera a que termine.
+   * Inicia el proceso, le escribe los movimientos (uno por línea), cierra su entrada, lee el
+   * resumen y espera a que termine.
    *
    * @return cantidad por tipo de movimiento, por ejemplo {PRESTAMO=2, DEVOLUCION=1}
-   * @throws AuditoriaFallida si el código de salida no es 0 o si se rebasa el límite; en ese caso el
-   *     proceso hijo no debe quedar en ejecución
+   * @throws AuditoriaFallida si el código de salida no es 0 o si se rebasa el límite; en ese caso
+   *     el proceso hijo no debe quedar en ejecución
    */
   public Map<String, Integer> auditar(List<String> movimientos)
       throws IOException, InterruptedException {
@@ -46,10 +46,13 @@ public final class Auditoria {
         "pendiente: %d movimientos, %s, %s".formatted(movimientos.size(), comando, limite));
   }
 
-  /** Comando que ejecuta {@link Auditor} con el mismo Java y las mismas clases que este programa. */
+  /**
+   * Comando que ejecuta {@link Auditor} con el mismo Java y las mismas clases que este programa.
+   */
   static List<String> comandoAuditor() {
     try {
-      var clases = Path.of(Auditor.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+      var clases =
+          Path.of(Auditor.class.getProtectionDomain().getCodeSource().getLocation().toURI());
       var java = Path.of(System.getProperty("java.home"), "bin", "java");
       return List.of(java.toString(), "-cp", clases.toString(), Auditor.class.getName());
     } catch (URISyntaxException e) {

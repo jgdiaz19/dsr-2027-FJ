@@ -11,7 +11,8 @@ import java.util.TreeMap;
  * dado: no lo cambies.
  *
  * <p>Cada línea es «PRESTAMO ejemplar» o «DEVOLUCION ejemplar». Al terminar la entrada escribe una
- * línea «tipo=cantidad» por tipo, en orden alfabético. Con una línea desconocida termina con código 2.
+ * línea «tipo=cantidad» por tipo, en orden alfabético. Con una línea desconocida termina con código
+ * 2.
  */
 public final class Auditor {
   private Auditor() {}

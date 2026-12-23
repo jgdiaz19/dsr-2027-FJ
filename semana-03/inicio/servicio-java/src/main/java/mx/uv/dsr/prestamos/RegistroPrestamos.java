@@ -19,8 +19,9 @@ public final class RegistroPrestamos {
   /**
    * Crea un registro vacío.
    *
-   * @param consultaReglamento consulta que se hace entre la revisión y el registro. En la biblioteca
-   *     tarda unos milisegundos; en las pruebas permite reproducir la condición de carrera.
+   * @param consultaReglamento consulta que se hace entre la revisión y el registro. En la
+   *     biblioteca tarda unos milisegundos; en las pruebas permite reproducir la condición de
+   *     carrera.
    */
   public RegistroPrestamos(Runnable consultaReglamento) {
     this.consultaReglamento = consultaReglamento;
