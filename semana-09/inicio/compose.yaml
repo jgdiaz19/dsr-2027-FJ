@@ -1,0 +1,42 @@
+# La API de préstamos y su base de datos, con el esquema y los datos del curso.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: servicio-ts/Dockerfile
+    command: ["node", "servicio-ts/src/servidor-api.ts"]
+    environment:
+      PUERTO: "3000"
+      TZ: UTC
+      BASE_DE_DATOS: postgres://biblioteca:laboratorio@base:5432/biblioteca
+    ports: ["3000:3000"]
+    depends_on:
+      base: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/prestamos?limite=1"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  base:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: biblioteca
+      POSTGRES_PASSWORD: laboratorio
+      POSTGRES_DB: biblioteca
+    volumes: ["./datos:/docker-entrypoint-initdb.d:ro"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "psql",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "biblioteca",
+          "-c",
+          "SELECT 1 FROM detalle_recibo LIMIT 1",
+        ]
+      interval: 2s
+      timeout: 2s
+      retries: 30
