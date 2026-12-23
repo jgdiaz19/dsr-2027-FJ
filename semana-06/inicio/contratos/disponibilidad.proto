@@ -1,0 +1,16 @@
+// Los mismos datos de la comparación, descritos con Protocol Buffers.
+syntax = "proto3";
+
+package biblioteca.v1;
+
+message Disponibilidad {
+  string isbn = 1;
+  string titulo = 2;
+  int32 disponibles = 3;
+  bool en_reparacion = 4;
+}
+
+message Inventario {
+  string sede = 1;
+  repeated Disponibilidad libros = 2;
+}
