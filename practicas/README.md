@@ -5,8 +5,8 @@ Cada guía se publica antes de su semana. Todas usan la [Biblioteca Universitari
 | Semana | Práctica | Guía |
 | --- | --- | --- |
 | 0 | P0 · Tres sedes en red: averigua por qué una no contesta | [p00.md](p00.md) |
-| 1 | P1 · De la petición al servidor HTTP | [p01.md](p01.md) |
-| 2 | P2 · De consulta local a remota: latencia, caídas y tiempos límite | pendiente |
+| 1 | P1 · Construcción de un servidor HTTP | [p01.md](p01.md) |
+| 2 | P2 · Consulta remota: latencia, caídas y tiempos límite | pendiente |
 | 3 | P3 · La condición de carrera que presta dos veces el mismo ejemplar | pendiente |
 | 4 | P4 · Servidor de disponibilidad en Java con cliente en TypeScript | pendiente |
 | 5 | P5 · Las sedes se descubren por multicast | pendiente |

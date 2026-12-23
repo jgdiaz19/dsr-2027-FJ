@@ -14,15 +14,15 @@ Aquí están las guías de práctica, el caso y las referencias del curso. Las e
 | U1 · Redes y sistemas distribuidos | 0 a 2 | Entorno de red · HTTP y servicios de red · transparencia y falla parcial |
 | U2 · Procesos, hilos y sockets | 3 a 5 | Concurrencia · sockets TCP · UDP y multicast · examen parcial 1 |
 | U3 · Llamada a procedimientos remotos | 6 y 7 | RPC y serialización · gRPC |
-| U4 · Servicios web | 8 a 11 | Arquitectura orientada a servicios · REST y OpenAPI · GraphQL y tiempo real · seguridad · examen parcial 2 |
-| Proyecto integrador | 12 a 14 | Diseño · construcción · exposición y defensa |
+| U4 · Servicios web | 8 a 11 | Arquitectura orientada a servicios · REST y OpenAPI · GraphQL y tiempo real · seguridad |
+| Proyecto integrador | 12 a 14 | Examen parcial 2 · diseño · construcción · exposición y defensa |
 
 ## Evaluación y acreditación
 
 | Evidencia | Peso |
 | --- | --- |
 | Actividades (prácticas y reportes) | 35 % |
-| Examen escrito (parciales en las semanas 5 y 11) | 30 % |
+| Examen escrito (parciales en las semanas 5 y 12) | 30 % |
 | Proyecto integrador | 25 % |
 | Exposición del proyecto | 10 % |
 
