@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <title>SSE y WebSocket</title>
+  <style>
+    body { font: 18px/1.5 system-ui; max-width: 60rem; margin: 2rem auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    ul { height: 16rem; overflow: auto; border: 1px solid #999; padding: 0.5rem 1.5rem; }
+  </style>
+  <section>
+    <h1>SSE</h1>
+    <p>Estado: <b id="estado">conectando</b></p>
+    <ul id="eventos"></ul>
+  </section>
+  <section>
+    <h1>WebSocket</h1>
+    <form><input name="texto" placeholder="Mensaje para la sala" /> <button>Enviar</button></form>
+    <ul id="mensajes"></ul>
+  </section>
+  <script>
+    const agregar = (lista, texto) => {
+      const li = document.createElement("li");
+      li.textContent = texto;
+      document.getElementById(lista).prepend(li);
+    };
+    const eventos = new EventSource("/eventos");
+    eventos.onopen = () => (estado.textContent = "conectado");
+    eventos.onerror = () => (estado.textContent = "sin conexión, el navegador reintenta");
+    eventos.addEventListener("avance", (e) => agregar("eventos", `#${e.lastEventId}: ${JSON.parse(e.data).libros} libros`));
+
+    const sala = new WebSocket(`ws://${location.host}/sala`);
+    sala.onmessage = (e) => agregar("mensajes", e.data);
+    sala.onclose = () => agregar("mensajes", "Conexión cerrada. Nadie la reintenta: hay que programarlo.");
+    document.forms[0].onsubmit = (e) => {
+      e.preventDefault();
+      sala.send(e.target.texto.value);
+      e.target.reset();
+    };
+  </script>
+</html>

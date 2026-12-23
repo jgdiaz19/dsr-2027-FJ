@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:ade="http://biblioteca.uv.mx/adeudos">
+  <soapenv:Header>
+    <ade:Credencial>
+      <ade:sistema>pasarela</ade:sistema>
+      <ade:clave>clave-de-laboratorio</ade:clave>
+    </ade:Credencial>
+  </soapenv:Header>
+  <soapenv:Body>
+    <ade:ConsultarAdeudo>
+      <ade:matricula>S24000002</ade:matricula>
+    </ade:ConsultarAdeudo>
+  </soapenv:Body>
+</soapenv:Envelope>

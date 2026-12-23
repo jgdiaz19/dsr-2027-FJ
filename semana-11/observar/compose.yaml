@@ -1,0 +1,35 @@
+# Trazas distribuidas con OpenTelemetry y Jaeger.
+#   npm install && docker compose up -d
+#   curl localhost:3000
+#   Abre http://localhost:16686, elige el servicio «pasarela» y busca las trazas.
+x-servicio: &servicio
+  image: node:26-alpine
+  init: true
+  working_dir: /app
+  volumes: [".:/app:ro"]
+  command:
+    - node
+    - --import=@opentelemetry/auto-instrumentations-node/register
+    - --experimental-loader=@opentelemetry/instrumentation/hook.mjs
+    - trazas.ts
+x-otel: &otel
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+  OTEL_METRICS_EXPORTER: none
+  OTEL_LOGS_EXPORTER: none
+  OTEL_NODE_ENABLED_INSTRUMENTATIONS: http,undici
+  NODE_NO_WARNINGS: "1"
+
+services:
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports: ["16686:16686"]
+  pasarela:
+    <<: *servicio
+    environment: { <<: *otel, OTEL_SERVICE_NAME: pasarela, SERVICIO: pasarela }
+    ports: ["3000:3000"]
+  prestamos:
+    <<: *servicio
+    environment: { <<: *otel, OTEL_SERVICE_NAME: prestamos, SERVICIO: prestamos, DEMORA_MS: "40" }
+  catalogo:
+    <<: *servicio
+    environment: { <<: *otel, OTEL_SERVICE_NAME: catalogo, SERVICIO: catalogo, DEMORA_MS: "120" }
