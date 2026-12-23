@@ -3,7 +3,7 @@
 Licenciatura en Ingeniería de Software · Universidad Veracruzana
 Mtro. Jorge E. González Díaz · Grupo 601 · Sesiones: lunes, martes y jueves
 
-Este repositorio reúne las guías de práctica, el caso y las referencias del curso. Las entregas y los exámenes están en **Eminus**.
+Este repositorio reúne las guías de práctica, el caso y las referencias del curso. Las entregas se realizan en **Eminus** y los exámenes son escritos, en papel.
 
 **[Página del curso](https://jgdiaz19.github.io/dsr-curso/)** · **[Temario](TEMARIO.md)** · **[Plantilla de prácticas](https://github.com/jgdiaz19/dsr-plantilla)**
 
@@ -26,9 +26,13 @@ Este repositorio reúne las guías de práctica, el caso y las referencias del c
 | Proyecto integrador | 25 % |
 | Exposición del proyecto | 10 % |
 
-La calificación de actividades es el promedio de todas las prácticas y los reportes: cada uno vale lo mismo.
+La calificación de actividades es el promedio de todas las prácticas y los reportes: cada uno vale lo mismo. La calificación del examen escrito es el promedio de los dos parciales, que se resuelven en papel en 90 minutos.
 
-> **Mínimo de 6 en cada evidencia.** Para acreditar en ordinario, cada evidencia debe tener por separado al menos 6, además de 80 % de asistencia. Si una sola queda por debajo, se presenta extraordinario aunque el promedio ponderado sea aprobatorio. Ejemplo: 5 en el examen y 10 en todo lo demás da 8.5, y el resultado es extraordinario.
+> **Mínimo de 6 en cada evidencia.** Cada evidencia se acredita por separado, aunque el promedio ponderado sea aprobatorio. Ejemplo: 5 en el examen escrito y 10 en todo lo demás da 8.5, y el estudiante presenta el examen ordinario.
+
+- Quien acredita las actividades y los exámenes parciales tiene derecho a presentar el proyecto integrador y puede aprobar el curso sin examen ordinario.
+- Quien no alcanza 6 en alguna evidencia presenta el **examen ordinario**. Si no lo aprueba, presenta el **extraordinario** y, en su caso, el examen a **título de suficiencia**. Los tres comprenden todo el curso.
+- La asistencia mínima es de 80 % para ordinario, 65 % para extraordinario y 50 % para título de suficiencia.
 
 ## Requisitos de software
 
@@ -40,6 +44,8 @@ Trabajas en tu propia laptop con Git, Node.js 26 LTS, un JDK 25 y Docker Desktop
 2. Nombra el repositorio como indica la guía (por ejemplo `dsr-p01`) y déjalo **público**. No uses tu nombre ni tu matrícula en el nombre.
 3. Trabaja en una rama, abre un pull request y llena la plantilla, incluida la sección «Uso de IA».
 4. Entrega en Eminus solo el enlace a tu pull request.
+
+**Fecha límite:** cada práctica se entrega antes de la siguiente sesión. Cuando las sesiones son en días consecutivos (lunes y martes), se entrega al tercer día. La guía de cada práctica indica la fecha.
 
 ## Calificación de las prácticas
 
