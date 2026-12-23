@@ -1,0 +1,3 @@
+# La plantilla ignora las capturas; en esta carpeta sí se entregan.
+!*.pcapng
+!*.pcap

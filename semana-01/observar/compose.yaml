@@ -1,0 +1,20 @@
+# Catálogo de la sede Centro para observar una consulta. Uso: docker compose up -d
+services:
+  catalogo:
+    image: node:26-alpine
+    working_dir: /app
+    command: ["node", "catalogo.ts"]
+    volumes:
+      - ./catalogo.ts:/app/catalogo.ts:ro
+    ports:
+      - "8080:8080"
+
+  # Plan B si Wireshark no puede capturar en tu equipo:
+  #   docker compose run --rm captura     (Ctrl+C para terminar; deja captura.pcap en esta carpeta)
+  captura:
+    image: nicolaka/netshoot
+    profiles: ["captura"]
+    network_mode: "service:catalogo"
+    volumes:
+      - ./:/capturas
+    command: ["tcpdump", "-i", "any", "-U", "-w", "/capturas/captura.pcap", "tcp port 8080"]

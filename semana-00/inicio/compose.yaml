@@ -1,0 +1,29 @@
+# Tres sedes de la Biblioteca Universitaria. Centro consulta a Norte y a Sur por la red.
+services:
+  centro:
+    build: ./centro
+    environment:
+      PUERTO: "8080"
+      VECINAS: "norte=http://norte:8080,sur=http://sur:8080"
+    ports:
+      - "8080:8080"
+    networks:
+      - bibliotecas
+
+  norte:
+    build: ./norte
+    environment:
+      PUERTO: "8080"
+    networks:
+      - bibliotecas
+
+  sur:
+    build: ./sur
+    environment:
+      PUERTO: "9090"
+    networks:
+      - respaldo
+
+networks:
+  bibliotecas:
+  respaldo:

@@ -32,7 +32,7 @@ La calificación de actividades es el promedio de todas las prácticas y los rep
 
 ## Qué instalar
 
-Trabajas en tu propia laptop con Git, Node.js 26 LTS, un JDK 25 y Docker Desktop. El [README de la plantilla](https://github.com/jgdiaz19/dsr-plantilla#requisitos) dice cómo comprobar cada uno.
+Trabajas en tu propia laptop con Git, Node.js 26 LTS, un JDK 25 y Docker Desktop. El [README de la plantilla](https://github.com/jgdiaz19/dsr-plantilla#requisitos) dice cómo comprobar cada uno. La [guía de instalación](semana-00/instalacion.md) explica cada paso por sistema operativo.
 
 ## Cómo empezar una práctica
 
@@ -52,5 +52,6 @@ Trabajas en tu propia laptop con Git, Node.js 26 LTS, un JDK 25 y Docker Desktop
 | Carpeta | Contenido |
 | --- | --- |
 | [biblioteca/](biblioteca/README.md) | El caso del curso: la Biblioteca Universitaria con varias sedes en red |
+| [semana-00/](semana-00/README.md), [semana-01/](semana-01/README.md) | Archivos de inicio y material de cada semana |
 | [practicas/](practicas/README.md) | Guías de práctica, publicadas semana a semana |
 | [referencias/](referencias/README.md) | Bibliografía y especificaciones |
