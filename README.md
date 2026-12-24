@@ -32,6 +32,7 @@ La calificación de actividades es el promedio de todas las prácticas y los rep
 
 - Quien acredita las actividades y los exámenes parciales tiene derecho a presentar el proyecto integrador y puede aprobar el curso sin examen ordinario.
 - Quien no alcanza 6 en alguna evidencia presenta el **examen ordinario**. Su calificación sustituye la de la evidencia no acreditada, y la calificación final se calcula con las mismas ponderaciones. En el ejemplo anterior, con 8 en el ordinario la exposición queda en 8 y la calificación final es 9.8.
+- Quien no acredita las actividades o los parciales no presenta el proyecto. En ese caso, el ordinario sustituye también las calificaciones de proyecto y exposición. Ejemplo: con 8 en actividades, 5 en el examen escrito y 7 en el ordinario, la calificación final es 7.35.
 - Quien no aprueba el ordinario presenta el **extraordinario** y, en su caso, el examen a **título de suficiencia**. Los tres comprenden todo el curso.
 - La asistencia mínima es de 80 % para ordinario, 65 % para extraordinario y 50 % para título de suficiencia.
 
