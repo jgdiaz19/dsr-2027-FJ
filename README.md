@@ -31,7 +31,8 @@ La calificación de actividades es el promedio de todas las prácticas y los rep
 > **Mínimo de 6 en cada evidencia.** Cada evidencia se acredita por separado, aunque el promedio ponderado sea aprobatorio. Ejemplo: 5 en el examen escrito y 10 en todo lo demás da 8.5, y el estudiante presenta el examen ordinario.
 
 - Quien acredita las actividades y los exámenes parciales tiene derecho a presentar el proyecto integrador y puede aprobar el curso sin examen ordinario.
-- Quien no alcanza 6 en alguna evidencia presenta el **examen ordinario**. Si no lo aprueba, presenta el **extraordinario** y, en su caso, el examen a **título de suficiencia**. Los tres comprenden todo el curso.
+- Quien no alcanza 6 en alguna evidencia presenta el **examen ordinario**. Su calificación sustituye la de la evidencia no acreditada, y la calificación final se calcula con las mismas ponderaciones. En el ejemplo anterior, con 8 en el ordinario el examen escrito queda en 8 y la calificación final es 9.4.
+- Quien no aprueba el ordinario presenta el **extraordinario** y, en su caso, el examen a **título de suficiencia**. Los tres comprenden todo el curso.
 - La asistencia mínima es de 80 % para ordinario, 65 % para extraordinario y 50 % para título de suficiencia.
 
 ## Requisitos de software
